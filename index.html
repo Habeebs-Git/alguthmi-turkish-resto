@@ -34,7 +34,7 @@
 :root{--cream:#F5EFE3;--sand:#E8D9C2;--walnut:#513522;--esp:#211812;--gold:#B58B52;--char:#292521}
 html{scroll-behavior:auto}
 body{background:var(--cream);color:var(--char);font-family:"DM Sans",system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
-body.loading,body.menu-open{overflow:hidden}
+body.loading,body.menu-open,html.menu-open{overflow:hidden}
 .serif{font-family:"Cormorant Garamond",Georgia,serif}
 .lbl{font-size:11px;letter-spacing:.28em;text-transform:uppercase;font-weight:500}
 .gold{color:var(--gold)}
@@ -69,12 +69,14 @@ body.loading,body.menu-open{overflow:hidden}
 .nlink{position:relative;color:var(--cream);opacity:.85;transition:opacity .3s}
 .nlink:after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .45s cubic-bezier(.7,0,.2,1)}
 .nlink:hover{opacity:1}.nlink:hover:after{transform:scaleX(1)}
-#mmenu{position:fixed;inset:0;z-index:40;clip-path:circle(0 at calc(100% - 40px) 40px);transition:clip-path .8s cubic-bezier(.77,0,.18,1);visibility:hidden;overflow-y:auto}
-body.menu-open #mmenu{clip-path:circle(150% at calc(100% - 40px) 40px);visibility:visible}
-#mmenu a.big{display:block;transform:translateY(30px);opacity:0;transition:.6s}
+#mmenu{position:fixed;inset:0;z-index:45;clip-path:circle(0 at calc(100% - 40px) 40px);transition:clip-path .7s cubic-bezier(.77,0,.18,1),visibility 0s linear .7s;visibility:hidden;pointer-events:none;overflow-y:auto;overscroll-behavior:contain}
+body.menu-open #mmenu{clip-path:circle(150% at calc(100% - 40px) 40px);transition:clip-path .7s cubic-bezier(.77,0,.18,1),visibility 0s;visibility:visible;pointer-events:auto}
+#mmenu a.big{display:block;transform:translateY(30px);opacity:0;transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .55s ease}
 body.menu-open #mmenu a.big{transform:none;opacity:1}
 body.menu-open #mmenu a.big:nth-child(2){transition-delay:.08s}body.menu-open #mmenu a.big:nth-child(3){transition-delay:.16s}body.menu-open #mmenu a.big:nth-child(4){transition-delay:.24s}body.menu-open #mmenu a.big:nth-child(5){transition-delay:.32s}
-.burger span{display:block;width:26px;height:1.5px;background:var(--cream);transition:.4s}
+.burger{min-width:44px;min-height:44px;touch-action:manipulation;cursor:pointer;position:relative;z-index:2}
+@media(max-width:1023px){.burger{display:inline-flex;flex-direction:column;align-items:center;justify-content:center}}
+.burger span{display:block;width:26px;height:1.5px;background:var(--cream);transition:transform .4s ease}
 .burger span+span{margin-top:7px}
 body.menu-open .burger span:first-child{transform:translateY(4.25px) rotate(45deg)}
 body.menu-open .burger span:last-child{transform:translateY(-4.25px) rotate(-45deg)}
@@ -287,7 +289,7 @@ body.wa-ready .wa-float::before{
   </div>
 </header>
 
-<div id="mmenu" class="wood flex flex-col justify-center px-8" aria-hidden="true">
+<div id="mmenu" class="wood flex flex-col justify-center px-8" aria-hidden="true" inert>
   <div class="pattern absolute inset-0 opacity-[.06]"></div>
   <nav class="relative serif text-[44px] leading-[1.25] text-[var(--cream)]" aria-label="Mobile">
     <a class="big" href="#home">Home</a><a class="big" href="#story">Our Story</a><a class="big" href="#menu">Menu</a><a class="big" href="#gallery">Gallery</a><a class="big" href="#contact">Contact</a>
